@@ -3,10 +3,10 @@ show_hidden = true
 
 [opener]
 open = [
-	{ run = 'xdg-open "$@"', desc = "Open", orphan = true },
+	{ run = 'xdg-open %s1', desc = "Open", orphan = true },
 ]
 jless = [
-	{ run = 'jless "$@"', block = true, desc = "jless" },
+	{ run = 'jless %s1', block = true, desc = "jless" },
 ]
 
 [open]
