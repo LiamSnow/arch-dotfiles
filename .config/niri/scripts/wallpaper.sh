@@ -1,5 +1,5 @@
 #!/bin/bash
-WALLPAPER_DIR="$HOME/Pictures/Wallpapers"
+WALLPAPER_DIR="$HOME/Sync/Arch/Pictures/Wallpapers"
 
 WALLPAPER=$(find "$WALLPAPER_DIR" -name "*.jpg" | shuf -n 1)
 
