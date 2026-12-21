@@ -1,5 +1,6 @@
 if status is-interactive
     # Commands to run in interactive sessions can go here
+    bind ctrl-d delete-char
 end
 
 alias e 'eza --icons'
@@ -31,9 +32,11 @@ alias hyp 'cd ~/.config/hypr'
 set -gx LANG "en_US.UTF-8"
 set -gx LC_ALL "en_US.UTF-8"
 set -gx EDITOR hx
-set -gx BROWSER zen
+set -gx BROWSER brave-origin
 set -gx HOSTNAME (uname -n)
 set -gx TERM xterm-256color
+set -Ux CLAUDE_CODE_DISABLE_AUTO_MEMORY 1
+set -Ux CLAUDE_CODE_DISABLE_BUNDLED_SKILLS 1
 
 fish_add_path ~/.cargo/bin
 fish_add_path /opt/cuda/bin

@@ -1,5 +1,7 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
+SETUVAR --export CLAUDE_CODE_DISABLE_AUTO_MEMORY:1
+SETUVAR --export CLAUDE_CODE_DISABLE_BUNDLED_SKILLS:1
 SETUVAR __fish_initialized:4300
 SETUVAR fish_greeting:\x1d
 SETUVAR fish_user_paths:/home/liams/\x2elocal/share/gem/ruby/3\x2e4\x2e0/bin\x1e/home/liams/\x2elocal/bin\x1e/opt/cuda/bin\x1e/home/liams/\x2ecargo/bin
