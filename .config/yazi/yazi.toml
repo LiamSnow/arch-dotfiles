@@ -5,11 +5,23 @@ show_hidden = true
 open = [
 	{ run = 'xdg-open %s1', desc = "Open", orphan = true },
 ]
+helix = [
+	{ run = 'hx %s', block = true, desc = "Helix" },
+]
 jless = [
 	{ run = 'jless %s1', block = true, desc = "jless" },
+]
+jnv = [
+	{ run = 'jnv %s1', block = true, desc = "jnv (jq filter)" },
+]
+bat = [
+	{ run = 'bat --paging=always %s', block = true, desc = "bat" },
 ]
 
 [open]
 prepend_rules = [
-	{ url = "*.json", use = "jless" },
+	{ url = "*.{json,jsonl,ndjson,geojson,ipynb,webmanifest,har}", use = [ "helix", "jless", "jnv", "bat", "reveal" ] },
+	{ url = "*.{yaml,yml}", use = [ "helix", "jless", "bat", "reveal" ] },
+	# jless and jnv only take strict JSON
+	{ url = "*.{jsonc,json5}", use = [ "helix", "bat", "reveal" ] },
 ]
