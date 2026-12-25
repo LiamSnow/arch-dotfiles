@@ -34,9 +34,9 @@ set -gx LC_ALL "en_US.UTF-8"
 set -gx EDITOR hx
 set -gx BROWSER brave-origin
 set -gx HOSTNAME (uname -n)
-set -gx TERM xterm-256color
 set -Ux CLAUDE_CODE_DISABLE_AUTO_MEMORY 1
 set -Ux CLAUDE_CODE_DISABLE_BUNDLED_SKILLS 1
+set -Ux MINISIDE_SPACE ~/.local/share/space
 
 fish_add_path ~/.cargo/bin
 fish_add_path /opt/cuda/bin
