@@ -4,15 +4,14 @@ layout {
     center-focused-column "on-overflow"
 
     focus-ring {
-        width 1
-        active-color "#f0fb29"
+        off
     }
 
     border {
-        off
-        width 4
-        active-color "#ffc87f"
-        inactive-color "#505050"
+        on
+        width 1
+        active-color "#f0fb29"
+        inactive-color "#4d4d4d"
         urgent-color "#9b0000"
     }
 

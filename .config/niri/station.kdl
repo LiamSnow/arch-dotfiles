@@ -7,6 +7,8 @@ include "shared/binds.kdl"
 include "shared/spawn.kdl"
 include "shared/rules.kdl"
 
+spawn-at-startup "env" "ATTRIBUTE=dithering" "nvibrant" "0" "0" "0" "2" "0" "0" "0"
+
 output "Dell Inc. DELL U3818DW 97F8P7590FJL" {
     mode "3840x1600@59.994"
     scale 1

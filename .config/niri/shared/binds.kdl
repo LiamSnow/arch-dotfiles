@@ -8,50 +8,64 @@ binds {
     Mod+O hotkey-overlay-title="TickTick" { spawn-sh "ticktick --enable-features=UseOzonePlatform --ozone-platform=wayland"; }
     Mod+I hotkey-overlay-title="1Password" { spawn-sh "1password --enable-features=UseOzonePlatform --ozone-platform=wayland"; }
 
-    // Cosmic
-    Mod+1 hotkey-overlay-title="Launcher" repeat=false { spawn "cosmic-launcher"; }
-    Mod+2 hotkey-overlay-title="Applications" repeat=false { spawn "cosmic-app-library"; }
-    
+    // Launcher + Pickers (Snowcone)
+    Mod+Grave hotkey-overlay-title="Launcher" repeat=false { spawn "snowcone" "picker" "application"; }
+    Mod+1 hotkey-overlay-title="Audio Output Picker" repeat=false { spawn "snowcone" "picker" "audio-output"; }
+    Mod+Shift+1 hotkey-overlay-title="Audio Input Picker" repeat=false { spawn "snowcone" "picker" "audio-input"; }
+    Mod+2 hotkey-overlay-title="Emoji Picker" repeat=false { spawn "snowcone" "picker" "emoji"; }
+    Mod+3 hotkey-overlay-title="Wallpaper Picker" repeat=false { spawn "snowcone" "picker" "wallpaper"; }
+    Mod+4 hotkey-overlay-title="Wi-Fi Picker" repeat=false { spawn "snowcone" "picker" "wifi"; }
+    Mod+Shift+4 hotkey-overlay-title="Ethernet Picker" repeat=false { spawn "snowcone" "picker" "ethernet"; }
+    Mod+5 hotkey-overlay-title="Bluetooth Picker" repeat=false { spawn "snowcone" "picker" "bluetooth"; }
+    Mod+6 hotkey-overlay-title="Weather" repeat=false { spawn "snowcone" "weather"; }
+
     // Lock
-    Mod+Alt+L hotkey-overlay-title="Lock" { spawn "swaylock"; }
-    Mod+X hotkey-overlay-title="Lock" { spawn "swaylock"; }
+    Mod+Alt+L hotkey-overlay-title="Lock" repeat=false allow-when-locked=true { spawn "snowcone" "lock"; }
+    Mod+X hotkey-overlay-title="Lock" repeat=false allow-when-locked=true { spawn "snowcone" "lock"; }
+    Mod+Shift+X hotkey-overlay-title="Stay Awake" repeat=false { spawn "snowcone" "inhibit"; }
 
     // Browser
-    Mod+BackSpace hotkey-overlay-title="Zen" { spawn "zen-browser" "--enable-features=UseOzonePlatform" "--ozone-platform=wayland"; }
-    Mod+Shift+BackSpace hotkey-overlay-title="Zen Private" { spawn "zen-browser" "--enable-features=UseOzonePlatform" "--ozone-platform=wayland" "--private-window"; }
+    Mod+BackSpace hotkey-overlay-title="Brave Origin" { spawn "brave-origin" "--enable-features=UseOzonePlatform" "--ozone-platform=wayland"; }
+    Mod+Shift+BackSpace hotkey-overlay-title="Brave Origin Incognito" { spawn "brave-origin" "--enable-features=UseOzonePlatform" "--ozone-platform=wayland" "--incognito"; }
 
     // Volume
-    XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
-    XF86AudioMute        allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
-    XF86AudioMicMute     allow-when-locked=true { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "snowcone" "volume" "up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "snowcone" "volume" "down"; }
+    XF86AudioMute        allow-when-locked=true { spawn "snowcone" "volume" "mute"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn "snowcone" "microphone" "mute"; }
 
     // Temperature
-    Alt+XF86AudioRaiseVolume allow-when-locked=true { spawn "~/.config/niri/scripts/temp.sh" "-200"; }
-    Alt+XF86AudioLowerVolume allow-when-locked=true { spawn "~/.config/niri/scripts/temp.sh" "+200"; }
+    Alt+XF86AudioRaiseVolume allow-when-locked=true { spawn "snowcone" "temperature" "-200"; }
+    Alt+XF86AudioLowerVolume allow-when-locked=true { spawn "snowcone" "temperature" "+200"; }
 
     // Media
-    XF86AudioPlay allow-when-locked=true { spawn "playerctl" "--player=spotify" "play-pause"; }
-    XF86AudioNext allow-when-locked=true { spawn "playerctl" "--player=spotify" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "--player=spotify" "previous"; }
+    XF86AudioPlay allow-when-locked=true { spawn "snowcone" "media" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "snowcone" "media" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "snowcone" "media" "previous"; }
 
     // Brightness
-    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "5%+"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "5%-"; }
-    Alt+XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "set" "1%+"; }
-    Alt+XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "set" "1%-"; }
+    Ctrl+XF86AudioRaiseVolume allow-when-locked=true { spawn "snowcone" "brightness" "+5"; }
+    Ctrl+XF86AudioLowerVolume allow-when-locked=true { spawn "snowcone" "brightness" "-5"; }
+    XF86MonBrightnessUp       allow-when-locked=true { spawn "snowcone" "brightness" "+5"; }
+    XF86MonBrightnessDown     allow-when-locked=true { spawn "snowcone" "brightness" "-5"; }
+    Alt+XF86MonBrightnessUp   allow-when-locked=true { spawn "snowcone" "brightness" "+1"; }
+    Alt+XF86MonBrightnessDown allow-when-locked=true { spawn "snowcone" "brightness" "-1"; }
 
-    // Eww Topbar (Date Time)
-    Mod+Semicolon { spawn-sh "eww update topbar_reveal=$([ $(eww get topbar_reveal) = true ] && echo false || echo true)"; }
+    // Clock
+    Mod+Semicolon hotkey-overlay-title="Overview" repeat=false { spawn "snowcone" "overview"; }
+
+    // Wallpapers
+    Mod+Home hotkey-overlay-title="Next Wallpaper" repeat=false allow-when-locked=true { spawn "snowcone" "wallpaper" "next"; }
+    Mod+Shift+Home hotkey-overlay-title="Previous Wallpaper" repeat=false allow-when-locked=true { spawn "snowcone" "wallpaper" "prev"; }
+    Mod+Ctrl+Home hotkey-overlay-title="Toggle Wallpaper Rotation" repeat=false { spawn "snowcone" "wallpaper" "toggle-rotation"; }
 
     // Screenshots
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
     Alt+Print { screenshot-window; }
 
-    // Quit
-    Mod+Shift+Q { quit; }
-    Ctrl+Alt+Delete { quit; }
+    // Session
+    Mod+Shift+Q hotkey-overlay-title="Session Picker" repeat=false { spawn "snowcone" "picker" "session"; }
 
     // Mod+T { toggle-column-tabbed-display; }
     // Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
@@ -104,6 +118,10 @@ binds {
     Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
     Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
 
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
 
     // Rows
     Mod+BracketLeft  { consume-or-expel-window-left; }
